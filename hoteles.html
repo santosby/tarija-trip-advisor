@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hoteles y Hospedajes | TarijaTrip</title>
+    <link class="main-css" rel="stylesheet" href="css/main.css">
+    <link class="components-css" rel="stylesheet" href="css/components.css">
+    <link class="responsive-css" rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="logo" onclick="window.location.href='index.html'" style="cursor:pointer;">
+            <i class="fa-solid fa-wine-glass-alt-notch"></i> <span>TarijaTrip</span>
+        </div>
+        <nav class="nav-links">
+            <!-- Gestionado automáticamente por auth.js -->
+        </nav>
+        <div class="auth-buttons" id="auth-nav-container">
+            <!-- Gestionado automáticamente por auth.js -->
+        </div>
+    </header>
+
+    <main class="container explorer-container" style="margin-top: 120px; margin-bottom: 60px;">
+        <aside class="filter-sidebar">
+            <h3>Filtros de Estancia</h3>
+            <div class="filter-group">
+                <label><i class="fa-solid fa-calendar-days"></i> Entrada / Salida</label>
+                <input type="date" class="form-control-input" style="width: 100%; padding: 8px; margin-bottom: 10px; border-radius: 6px; border: 1px solid #ccc;">
+                <input type="date" class="form-control-input" style="width: 100%; padding: 8px; border-radius: 6px; border: 1px solid #ccc;">
+            </div>
+            <div class="filter-group">
+                <label>Servicios</label>
+                <label style="font-weight: normal; display: block; margin-top: 5px;"><input type="checkbox" checked> Wi-Fi Gratis</label>
+                <label style="font-weight: normal; display: block; margin-top: 5px;"><input type="checkbox"> Piscina</label>
+                <label style="font-weight: normal; display: block; margin-top: 5px;"><input type="checkbox"> Desayuno Incluido</label>
+            </div>
+        </aside>
+
+        <section class="results-section">
+            <h2>Hospedajes recomendados en Tarija</h2>
+            <p style="color: var(--text-muted); margin-bottom: 20px;">Encuentra hoteles boutique, hostales y cabañas con la mejor puntuación de los usuarios.</p>
+            <div class="places-grid" id="hoteles-container">
+                <!-- Se inyecta dinámicamente con JS -->
+            </div>
+        </section>
+    </main>
+
+    <script type="module">
+        import { lugaresTarija } from './js/data.js';
+        import { generateStars } from './js/ui.js';
+        import { checkSession } from './js/auth.js';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            checkSession();
+            const container = document.getElementById('hoteles-container');
+            
+            const hoteles = lugaresTarija.filter(l => l.categoria === 'hoteles');
+
+            if(hoteles.length === 0) {
+                container.innerHTML = `<div class="no-results"><i class="fa-solid fa-hotel"></i> Próximamente se añadirán más hoteles al catálogo.</div>`;
+                return;
+            }
+
+            container.innerHTML = hoteles.map(hotel => `
+                <div class="place-card">
+                    <div class="place-image-wrapper">
+                        <img src="${hotel.imagen}" alt="${hotel.nombre}" class="place-img" onerror="this.src='https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=500'">
+                        <span class="place-badge">HOTEL</span>
+                    </div>
+                    <div class="place-info">
+                        <p class="place-location"><i class="fa-solid fa-location-dot"></i> ${hotel.ubicacion}</p>
+                        <h3 class="place-title">${hotel.nombre}</h3>
+                        <div class="place-rating">
+                            <div class="stars">${generateStars(hotel.calificacion)}</div>
+                            <span class="rating-number">${hotel.calificacion}</span>
+                        </div>
+                        <div class="place-footer">
+                            <span class="place-price">Noche: <strong>${hotel.precio}</strong></span>
+                            <button class="btn-view-more" onclick="window.location.href='detalle.html?id=${hotel.id}'">Ver disponibilidad</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        });
+    </script>
+</body>
+</html>

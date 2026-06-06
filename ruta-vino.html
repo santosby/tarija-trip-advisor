@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Ruta del Vino y el Singani | TarijaTrip</title>
+    <link class="main-css" rel="stylesheet" href="css/main.css">
+    <link class="components-css" rel="stylesheet" href="css/components.css">
+    <link class="responsive-css" rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .wine-hero { background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?q=80&w=1200') no-repeat center center/cover; height: 40vh; display: flex; flex-direction: column; justify-content: center; align-items: center; color: white; text-align: center; padding: 20px; margin-top: 80px; }
+        .timeline-route { margin-top: 40px; position: relative; border-left: 3px solid #800020; padding-left: 20px; }
+        .timeline-step { margin-bottom: 30px; position: relative; }
+        .timeline-step::before { content: ''; position: absolute; left: -28px; top: 5px; width: 14px; height: 14px; background: #800020; border-radius: 50%; border: 3px solid #fff; }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="logo" onclick="window.location.href='index.html'" style="cursor:pointer;">
+            <i class="fa-solid fa-wine-glass-alt-notch"></i> <span>TarijaTrip</span>
+        </div>
+        <nav class="nav-links">
+            <!-- Gestionado automáticamente por auth.js -->
+        </nav>
+        <div class="auth-buttons" id="auth-nav-container">
+            <!-- Gestionado automáticamente por auth.js -->
+        </div>
+    </header>
+
+    <section class="wine-hero">
+        <h1>La Ruta del Vino de Altura</h1>
+        <p>Explora los viñedos más altos del mundo entre los 1,600 y 2,400 msnm.</p>
+    </section>
+
+    <main class="container" style="margin-bottom: 60px;">
+        <h2>Itinerario Enológico Sugerido</h2>
+        <p>Sigue esta ruta planificada para vivir la experiencia completa de catas, maridajes e historia colonial.</p>
+
+        <div class="timeline-route">
+            <div class="timeline-step">
+                <h3>1. Bodegas Industriales (Mañana)</h3>
+                <p>Comienza el recorrido visitando colosos como <strong>Campos de Solana</strong> o <strong>Bodegas Aranjuez</strong> para conocer los procesos modernos de tanques de acero inoxidable y barricas de roble francés.</p>
+            </div>
+            <div class="timeline-step">
+                <h3>2. Almuerzo Criollo en el Valle (Mediodía)</h3>
+                <p>Disfruta de un chanchito a la cruz o un costillar de cordero maridado con un vino tinto de guarda en los restaurantes campestres de El Valle de la Concepción.</p>
+            </div>
+            <div class="timeline-step">
+                <h3>3. Bodegas Artesanales y Tradición (Tarde)</h3>
+                <p>Termina el día perdiéndote en bodegas coloniales y artesanales como <strong>Casa Vieja</strong>, donde se produce vino patero y singani artesanal en falcas de cobre coloniales mientras disfrutas de cuecas tarijeñas en vivo.</p>
+            </div>
+        </div>
+
+        <hr>
+        <h2>Bodegas Disponibles para Reserva</h2>
+        <div class="places-grid" id="wine-places-container"></div>
+    </main>
+
+    <script type="module">
+        import { lugaresTarija } from './js/data.js';
+        import { generateStars } from './js/ui.js';
+        import { checkSession } from './js/auth.js';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            checkSession();
+            const container = document.getElementById('wine-places-container');
+            const bodegas = lugaresTarija.filter(l => l.categoria === 'bodegas');
+
+            container.innerHTML = bodegas.map(b => `
+                <div class="place-card">
+                    <div class="place-image-wrapper">
+                        <img src="${b.imagen}" class="place-img">
+                    </div>
+                    <div class="place-info">
+                        <h3 class="place-title">${b.nombre}</h3>
+                        <div class="place-rating"><div class="stars">${generateStars(b.calificacion)}</div></div>
+                        <p style="font-size:14px; color:var(--text-muted); margin-bottom:15px;">${b.descripcion}</p>
+                        <button class="btn-search" style="width:100%; font-size:14px; padding:10px;" onclick="window.location.href='detalle.html?id=${b.id}'">Reservar Experiencia de Cata</button>
+                    </div>
+                </div>
+            `).join('');
+        });
+    </script>
+</body>
+</html>

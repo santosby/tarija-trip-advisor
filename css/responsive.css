@@ -1,0 +1,229 @@
+/* ==========================================================================
+   RESPONSIVE DESIGN (BREAKPOINTS PROFESIONALES)
+   ========================================================================== */
+
+@media (max-width: 992px) {
+    .explorer-container {
+        flex-direction: column;
+    }
+    .filter-sidebar {
+        width: 100%;
+        position: relative;
+        top: 0;
+    }
+    .detail-content-layout {
+        flex-direction: column-reverse;
+    }
+    .booking-sticky-card {
+        width: 100%;
+        position: relative;
+        top: 0;
+    }
+    .results-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .search-bar-inline {
+        width: 100%;
+    }
+    #explorer-places-container,
+    .places-grid {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 20px;
+    }
+    
+    /* SOPORTE ADAPTATIVO PARA LA PÁGINA DE GEOGRAFÍA */
+    .geografia-layout {
+        flex-direction: column;
+        gap: 30px;
+    }
+    .geografia-mapa-wrapper {
+        width: 100%;
+        max-width: 500px;
+        margin: 0 auto;
+    }
+
+    /* ADAPTACIÓN EN ÁREAS PROTEGIDAS */
+    .area-protegida-main {
+        flex-direction: column;
+        gap: 25px;
+    }
+    .area-image-card img {
+        height: 300px;
+    }
+    .area-stats-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    .carousel-slide {
+        height: 300px;
+    }
+
+    /* ADAPTACIÓN PARA LA PÁGINA DE CONTACTO INDEPENDIENTE */
+    .contacto-wrapper {
+        flex-direction: column;
+        padding: 20px;
+        gap: 35px;
+    }
+    .contacto-form-panel {
+        padding: 25px;
+    }
+}
+
+@media (max-width: 868px) {
+    /* SOPORTE ADAPTATIVO PARA LA PÁGINA DE GASTRONOMÍA */
+    .row-layout, 
+    .row-layout.reverse {
+        flex-direction: column !important; /* Fuerza la caída vertical en pantallas medianas */
+        text-align: center;
+        gap: 25px;
+    }
+
+    .plato-bandera-img-wrapper {
+        max-width: 100%;
+    }
+
+    .plato-bandera-card {
+        padding: 20px;
+    }
+
+    .plato-nombre-titulo {
+        margin: 0 auto; /* Centra el título en disposición vertical */
+    }
+
+    .plato-descripcion,
+    .plato-menu-content p {
+        text-align: justify;
+    }
+
+    .platos-menu-grid {
+        grid-template-columns: 1fr; /* Colapsa la grilla inferior a un solo elemento */
+        gap: 25px;
+    }
+}
+
+@media (max-width: 768px) {
+    .main-header {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px;
+    }
+
+    /* ACOMODO DE ENLACES DE MENÚ COMPACTADO */
+    .nav-links {
+        flex-direction: column;
+        width: 100%;
+        gap: 10px;
+    }
+
+    .nav-links > a,
+    .dropdown-trigger {
+        padding: 8px 0 !important;
+        width: 100%;
+        text-align: center;
+        justify-content: center;
+    }
+
+    /* REAJUSTE DE DROPDOWN FLOTANTE EN MÓVILES */
+    .dropdown {
+        width: 100%;
+        text-align: center;
+    }
+
+    .dropdown-menu {
+        position: relative;
+        top: 0;
+        left: 0;
+        transform: none;
+        width: 100%;
+        box-shadow: none;
+        border: none;
+        background-color: #f8fafc;
+        padding: 5px 0;
+        margin-top: 5px;
+    }
+
+    .dropdown-menu a {
+        text-align: center !important;
+        padding: 10px 0 !important;
+    }
+
+    .hero-section {
+        height: 50vh;
+    }
+    .hero-content h1 {
+        font-size: 32px;
+    }
+    .hero-content p {
+        font-size: 15px;
+    }
+    .search-container {
+        flex-direction: column;
+        border-radius: 16px;
+        padding: 8px;
+    }
+    .search-input-group {
+        padding: 12px;
+    }
+    .btn-search {
+        width: 100%;
+        border-radius: 10px;
+    }
+    .detail-header-block h1 {
+        font-size: 26px;
+    }
+    .detail-gallery {
+        height: 250px;
+    }
+    #explorer-places-container,
+    .places-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    /* ADAPTACIONES ADICIONALES DE GEOGRAFÍA */
+    .tabla-geografia th, 
+    .tabla-geografia td {
+        padding: 10px 12px;
+        font-size: 13px;
+    }
+
+    /* ADAPTACIÓN ADICIONAL DE LA LÍNEA DE TIEMPO (TIMELINE) */
+    .history-images-wrapper {
+        height: 280px;
+        margin-bottom: 30px;
+    }
+    
+    .timeline-spine {
+        left: 20px;
+    }
+    
+    .timeline-item {
+        width: 100%;
+        padding-left: 50px;
+        padding-right: 15px;
+    }
+    
+    .timeline-item.left {
+        left: 0;
+        align-items: flex-start;
+    }
+    
+    .timeline-item.left .timeline-dot,
+    .timeline-item.right .timeline-dot {
+        left: 12px;
+    }
+    
+    .timeline-item.left .timeline-date,
+    .timeline-item.right .timeline-date {
+        left: 50px;
+    }
+    
+    .timeline-card {
+        width: 100%;
+    }
+    
+    .timeline-item.left .timeline-card::before {
+        left: 0;
+        right: auto;
+    }
+}

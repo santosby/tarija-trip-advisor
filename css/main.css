@@ -1,0 +1,105 @@
+/* VARIABLES GLOBALES */
+:root {
+    --primary-color: #34e0a1;     /* Verde TripAdvisor */
+    --secondary-color: #000000;   /* Negro Elegante */
+    --accent-color: #ffb400;      /* Dorado Estrellas */
+    --background-light: #f2f4f5;  /* Fondo Gris Claro */
+    --text-main: #2c3e50;
+    --text-muted: #7f8c8d;
+    --card-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    --border-radius: 12px;
+}
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #ffffff;
+    color: var(--text-main);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+/* NAVBAR */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    border-bottom: 1px solid #e0e0e0;
+    position: sticky;
+    top: 0;
+    background: #fff;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.logo i { color: #800020; /* Color vino bordó para Tarija */ }
+
+.nav-links {
+    display: flex;
+    align-items: center;
+}
+
+/* HERO SECTION */
+.hero-section {
+    background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?q=80&w=1200') no-repeat center center/cover;
+    height: 60vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    padding: 0 20px;
+}
+
+.hero-content h1 { font-size: 48px; margin-bottom: 10px; font-weight: 800; }
+.hero-content p { font-size: 18px; margin-bottom: 30px; opacity: 0.9; }
+
+/* SEARCH CONTAINER */
+.search-container {
+    background: white;
+    padding: 10px;
+    border-radius: 50px;
+    display: flex;
+    max-width: 700px;
+    margin: 0 auto;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+}
+
+.search-input-group {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    padding-left: 20px;
+}
+
+.search-input-group i { color: var(--text-muted); margin-right: 10px; }
+.search-input-group input {
+    border: none;
+    outline: none;
+    width: 100%;
+    font-size: 16px;
+    color: var(--secondary-color);
+}
+
+/* BOTONES */
+.btn-primary { background: var(--secondary-color); color: white; border: none; padding: 12px 24px; border-radius: 25px; font-weight: 600; cursor: pointer; }
+.btn-secondary { background: transparent; border: 1px solid #ccc; padding: 12px 24px; border-radius: 25px; cursor: pointer; margin-right: 10px; }
+.btn-search { background: var(--primary-color); border: none; padding: 14px 32px; color: #000; font-weight: 700; border-radius: 40px; cursor: pointer; transition: transform 0.2s; }
+.btn-search:hover { transform: scale(1.03); }

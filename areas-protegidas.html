@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Áreas Protegidas | TarijaTrip</title>
+    <link class="main-css" rel="stylesheet" href="css/main.css">
+    <link class="components-css" rel="stylesheet" href="css/components.css">
+    <link class="responsive-css" rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="logo" onclick="window.location.href='index.html'" style="cursor:pointer;">
+            <i class="fa-solid fa-wine-glass-alt-notch"></i> <span>TarijaTrip</span>
+        </div>
+        <nav class="nav-links"></nav>
+        <div class="auth-buttons" id="auth-nav-container"></div>
+    </header>
+
+    <main class="container" style="margin-top: 50px; margin-bottom: 60px;">
+        <div class="detail-header-block">
+            <h1 style="color: var(--secondary-color); font-weight: 800;">Áreas Protegidas</h1>
+            <p style="color: var(--text-muted); font-weight: 600;">Santuarios naturales del sur de Bolivia</p>
+        </div>
+        
+        <hr>
+
+        <section class="area-protegida-main">
+            <div class="area-image-card">
+                <img src="assets/images/reserva.jpg" alt="Reserva Biológica de la Cordillera de Sama">
+            </div>
+            <div class="area-info-content">
+                <span class="creation-badge">CREACIÓN: 30 DE ENERO DE 1991</span>
+                <h2 class="area-title">La Reserva Biológica de la Cordillera de Sama</h2>
+                <div class="area-text">
+                    <p>Se encuentra ubicada en la región oeste del departamento de Tarija en las provincias Méndez y Avilés. Los municipios involucrados son Yunchará, Méndez y Cercado.</p>
+                    <p>Fisiográficamente ocupa la región de la cordillera oriental sur (Cordillera de Sama), caracterizándose por su topografía de abruptas pendientes, mesetas y lagunas altoandinas. El clima del Área varía de frío a templado (mesotérmico), los valores de precipitación son inferiores a los 800 mm anuales.</p>
+                    <p>La hidrografía del Área está definida por la cuenca de los ríos Tajzara, Camacho, San Juan del Oro y Guadalquivir. El Área se encuentra en las subregiones biogeográficas de la puna y prepuna.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="area-stats-grid">
+            <div class="stat-card color-white">
+                <h3>Valores de Conservación</h3>
+                <p>Presenta una particular belleza escénica a partir del marcado gradiente altitudinal y la presencia de lagunas altoandinas. Existen sitios de valor arqueológico (ruinas de origen incaico y pinturas rupestres). La Reserva puede ser reservorio de una notable diversidad de recursos genéticos, especialmente en relación con productos agrícolas tradicionales (tubérculos, maíz).</p>
+            </div>
+            <div class="stat-card color-yellow">
+                <h3>Estado de Conservación</h3>
+                <p>Las amenazas que enfrenta el Área provienen principalmente del sobrepastoreo de ovinos, quemas incontroladas, extracción de leña, en especial de los relictos de Queñua, extracción de guano de aves (lagunas), caza furtiva de vicuña y aves acuáticas.</p>
+            </div>
+            <div class="stat-card color-orange">
+                <h3>Clima</h3>
+                <p>El clima de la región es frío a templado, según la variación altitudinal. El régimen de pluviosidad varía de subhúmedo a perhúmedo en las zonas de mayor exposición a las lluvias orográficas y neblinas, esto en un rango aproximado de 300 a 800 mm. anuales. El rango altitudinal oscila entre 4.700 y 1.800 msnm.</p>
+            </div>
+        </section>
+
+        <section class="area-carousel-section">
+            <div class="carousel-container">
+                <button class="carousel-btn prev"><i class="fa-solid fa-chevron-left"></i></button>
+                <div class="carousel-track-container">
+                    <ul class="carousel-track">
+                        <li class="carousel-slide"><img src="assets/images/laguna-sama.jpg" alt="Laguna de Sama"></li>
+                        <li class="carousel-slide"><img src="assets/images/fauna.jpg" alt="Fauna Silvestre"></li>
+                        <li class="carousel-slide"><img src="assets/images/paisajesama.jpg" alt="Paisajes de Sama"></li>
+                        <li class="carousel-slide"><img src="assets/images/comunidad.jpg" alt="Comunidades"></li>
+                    </ul>
+                </div>
+                <button class="carousel-btn next"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+        </section>
+
+    </main>
+
+    <script type="module">
+        import { checkSession } from './js/auth.js';
+        document.addEventListener('DOMContentLoaded', () => {
+            checkSession();
+        });
+    </script>
+    <script type="module" src="js/main.js"></script>
+
+    <script>
+        const track = document.querySelector('.carousel-track');
+        const nextBtn = document.querySelector('.next');
+        const prevBtn = document.querySelector('.prev');
+        
+        let index = 0;
+
+        nextBtn.addEventListener('click', () => {
+            const slides = document.querySelectorAll('.carousel-slide');
+            index = (index + 1) % slides.length;
+            updateCarousel();
+        });
+
+        prevBtn.addEventListener('click', () => {
+            const slides = document.querySelectorAll('.carousel-slide');
+            index = (index - 1 + slides.length) % slides.length;
+            updateCarousel();
+        });
+
+        function updateCarousel() {
+            const width = document.querySelector('.carousel-slide').clientWidth;
+            track.style.transform = `translateX(-${index * width}px)`;
+        }
+    </script>
+</body>
+</html>

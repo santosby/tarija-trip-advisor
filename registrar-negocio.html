@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SaaS para Negocios Turísticos | TarijaTrip</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .split-layout { display: flex; gap: 50px; margin-top: 30px; }
+        .form-side { flex: 1.2; background: #f8fafc; padding: 40px; border-radius: 12px; border: 1px solid #e2e8f0; }
+        .info-side { flex: 0.8; }
+        .form-group-biz { margin-bottom: 20px; }
+        .form-group-biz label { display: block; font-weight: 600; margin-bottom: 8px; font-size: 14px; }
+        .form-group-biz input, .form-group-biz select, .form-group-biz textarea { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #cbd5e1; outline: none; font-size: 15px; }
+        .benefit-item { display: flex; gap: 15px; margin-bottom: 25px; }
+        .benefit-item i { font-size: 24px; color: #34e0a1; }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="logo" onclick="window.location.href='index.html'" style="cursor:pointer;">
+            <i class="fa-solid fa-wine-glass-alt-notch"></i> <span>TarijaTrip</span>
+        </div>
+        <nav class="nav-links">
+            <!-- Gestionado automáticamente por auth.js -->
+        </nav>
+        <div class="auth-buttons" id="auth-nav-container"></div>
+    </header>
+
+    <main class="container">
+        <div class="split-layout">
+            
+            <div class="info-side">
+                <h1 style="font-size: 36px; line-height: 1.2; margin-bottom: 20px;">Digitaliza tu negocio y multiplica tus reservas</h1>
+                <p style="font-size: 16px; color: var(--text-muted); margin-bottom: 40px;">Únete a la plataforma turística de mayor crecimiento en Tarija. Administra tus opiniones, publica menús, tarifas y recibe reservas directas sin pagar altas comisiones.</p>
+
+                <div class="benefit-item">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <div>
+                        <h3>Panel de control exclusivo</h3>
+                        <p style="color:var(--text-muted);">Visualiza cuántas personas visitan tu perfil y mide el éxito de tu negocio en tiempo real.</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <i class="fa-solid fa-comments"></i>
+                    <div>
+                        <h3>Responde a tus clientes</h3>
+                        <p style="color:var(--text-muted);">Como propietario verificado, podrás interactuar con las opiniones y fidelizar viajeros.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-side">
+                <h2>Comienza a vender hoy</h2>
+                <p style="margin-bottom: 25px; color: var(--text-muted);">Completa la solicitud de alta y nuestro equipo técnico configurará tu entorno comercial.</p>
+
+                <form id="biz-registration-form">
+                    <div class="form-group-biz">
+                        <label>Nombre del Establecimiento</label>
+                        <input type="text" placeholder="Ej: Hotel Guadalquivir, Bodega X" required>
+                    </div>
+                    <div class="form-group-biz">
+                        <label>Categoría del Servicio</label>
+                        <select required>
+                            <option value="hoteles">Hospedaje / Hotel</option>
+                            <option value="bodegas">Bodega o Viñedo</option>
+                            <option value="restaurantes">Restaurante / Peña</option>
+                            <option value="naturaleza">Agencia de Turismo de Aventura</option>
+                        </select>
+                    </div>
+                    <div class="form-group-biz">
+                        <label>Teléfono de Contacto (WhatsApp)</label>
+                        <input type="tel" placeholder="Ej: +591 7XXXXXXX" required>
+                    </div>
+                    <div class="form-group-biz">
+                        <label>Ubicación Geográfica Corta</label>
+                        <input type="text" placeholder="Ej: Calle Suipacha esq. Madrid, Tarija" required>
+                    </div>
+                    <button type="submit" class="btn-search" style="width: 100%; border-radius: 8px;">Enviar Solicitud de Registro</button>
+                </form>
+            </div>
+
+        </div>
+    </main>
+
+    <script type="module">
+        import { checkSession } from './js/auth.js';
+        document.addEventListener('DOMContentLoaded', () => {
+            checkSession();
+            
+            document.getElementById('biz-registration-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert('¡Solicitud recibida con éxito! Los datos fueron guardados en el pipeline de validación comercial.');
+                window.location.href = 'index.html';
+            });
+        });
+    </script>
+</body>
+</html>
